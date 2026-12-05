@@ -1,0 +1,47 @@
+:root{--fondo:#edf0eb;--superficie:#f7f8f5;--elevada:#fff;--borde:#b7c4ba;--borde-campo:#7a8f81;--estudio:#e7e8ec;--tinta:#18241f;--atenuada:#4e5e56;--verde:#1f4a3c;--rojo:#c3362b;--rojo-hover:#a52a21;--berenjena:#5c3a5c;--salvia:#93a89a;--titulos:"Bodoni Moda",serif;--texto:"Jost",sans-serif;--margen:16px}
+@media(min-width:768px){:root{--margen:24px}}
+@media(min-width:1024px){:root{--margen:32px}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--fondo);color:var(--tinta);font:1rem/1.625 var(--texto)}
+h1,h2{font-family:var(--titulos);line-height:1.25}
+h1{font-size:2.25rem;font-weight:500}
+h2{font-size:1.5rem;font-weight:600;margin:0}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.pagina{width:100%;max-width:1100px;margin-inline:auto;padding:var(--margen);flex:1}
+.etiqueta{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--berenjena);margin:0}
+.admin-menu,.admin-pie{background:var(--verde);color:var(--fondo);padding:12px var(--margen)}
+.admin-menu{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.marca{display:flex;align-items:center;gap:12px;font:500 1.5rem var(--titulos)}
+.admin-menu nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.admin-menu nav a{display:flex;align-items:center;min-height:44px;color:var(--salvia);text-decoration:none}
+.admin-menu nav a:hover,.admin-menu nav a[aria-current]{color:var(--fondo)}
+.admin-menu :focus-visible{outline-color:var(--fondo)}
+.admin-pie{padding-block:24px;margin-top:32px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border:1px solid var(--rojo);border-radius:.25rem;background:var(--rojo);color:var(--elevada);font:600 .875rem var(--texto);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.boton:hover{background:var(--rojo-hover);border-color:var(--rojo-hover)}
+.boton.secundario{background:transparent;border-color:var(--verde);color:var(--verde)}
+.boton.secundario:hover{background:var(--verde);color:var(--fondo)}
+.precio{font:italic 500 1.25rem var(--titulos);color:var(--rojo);white-space:nowrap}
+.panel{border:1px solid var(--borde);border-radius:.5rem;background:var(--superficie)}
+.accesos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.accesos a{display:block;padding:24px;color:inherit;text-decoration:none}
+.accesos a:hover{border-color:var(--verde);background:var(--elevada)}
+.tabla-caja{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--borde)}
+th{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--atenuada)}
+tbody tr:hover{background:var(--elevada)}
+.miniatura{display:block;width:56px;height:56px;object-fit:cover;border-radius:.25rem;background:var(--estudio);font-size:0}
+details{max-width:320px;font-size:.875rem}
+summary{cursor:pointer;color:var(--atenuada)}
+.acciones{display:flex;gap:8px}
+.formulario-reloj{max-width:900px}
+.formulario-reloj form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:24px}
+.formulario-reloj label{display:grid;gap:6px;font-weight:600;font-size:.875rem}
+.formulario-reloj input,.formulario-reloj select,.formulario-reloj textarea{width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--borde-campo);border-radius:.25rem;background:var(--elevada);color:var(--tinta);font:400 1rem var(--texto)}
+.campo-completo{grid-column:1/-1}
+.pedido{margin-bottom:24px;overflow:hidden}
+.pedido-datos,.pedido-productos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:16px}
+.pedido-datos{border-bottom:1px solid var(--borde)}
+.pedido p{margin:4px 0}
+.pedido-producto{padding:12px;border:1px solid var(--borde);border-radius:.35rem;background:var(--elevada)}
