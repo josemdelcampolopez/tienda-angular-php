@@ -1,0 +1,43 @@
+<section class="pagina">
+	<h1>Tu cesta</h1>
+	<div class="acciones-carrito">
+		<button class="boton secundario" type="button" (click)="vaciarCarrito()">VACIAR CARRITO</button>
+		<button class="boton" type="button" (click)="realizarPedido()">REALIZAR PEDIDO</button>
+	</div>
+	@if (mensajeError()) {
+	<p class="error" role="alert">{{ mensajeError() }}</p>
+	}
+
+	<div class="lista-carrito">
+		@for (pc of productosCarrito(); track pc.producto.id) {
+		<article class="producto-carrito">
+			<img [src]="'server/imagenes/' + pc.producto.id + '.jpg'"
+				[alt]="(pc.producto.marca || 'Reloj') + ' ' + (pc.producto.modelo || '')">
+
+			<div class="datos">
+				<p class="marca">{{ pc.producto.marca || 'Marca no especificada' }}</p>
+				<h2>{{ pc.producto.modelo || 'Reloj' }}</h2>
+				<p>{{ pc.cantidad }} × {{ pc.producto.precio ?? 'Precio no disponible' }}{{ pc.producto.precio !==
+					undefined ? ' €' : '' }}</p>
+				<div class="acciones-producto">
+					<input class="campo" type="number" min="1" [max]="pc.producto.stock" [value]="pc.cantidad"
+						[disabled]="actualizandoId() !== null"
+						(change)="cambiarCantidad(pc, $any($event.target))" aria-label="Cantidad">
+					<button class="boton secundario" type="button" [disabled]="actualizandoId() !== null"
+						(click)="eliminarProducto(pc)">Borrar producto</button>
+				</div>
+			</div>
+
+			<p class="subtotal">
+				@if (pc.producto.precio !== undefined) {
+				{{ (+pc.producto.precio * pc.cantidad).toFixed(2) }} €
+				} @else {
+				Consultar
+				}
+			</p>
+		</article>
+		} @empty {
+		<p>No hay productos en la cesta.</p>
+		}
+	</div>
+</section>

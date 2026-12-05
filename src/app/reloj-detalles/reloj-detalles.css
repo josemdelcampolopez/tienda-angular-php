@@ -1,0 +1,92 @@
+.volver {
+	display: inline-block;
+	margin-bottom: 24px;
+	color: var(--verde);
+	text-underline-offset: 4px;
+}
+
+.detalle-reloj {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	gap: clamp(24px, 5vw, 64px);
+	align-items: start;
+}
+
+.imagen {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;
+	background: var(--superficie);
+}
+
+.contenido h1 {
+	margin: 4px 0 12px;
+}
+
+.etiqueta,
+.marca {
+	margin: 0;
+}
+
+.etiqueta {
+	color: var(--atenuada);
+	font-size: .75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.marca {
+	color: var(--verde);
+	font-weight: 600;
+}
+
+.precio {
+	margin: 0 0 20px;
+}
+
+.descripcion {
+	max-width: 62ch;
+}
+
+.especificaciones {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin: 24px 0 0;
+	border-top: 1px solid var(--borde);
+}
+
+.especificaciones div {
+	padding: 12px 12px 12px 0;
+	border-bottom: 1px solid var(--borde);
+}
+
+.especificaciones dt {
+	color: var(--atenuada);
+	font-size: .875rem;
+}
+
+.especificaciones dd {
+	margin: 2px 0 0;
+	font-weight: 600;
+}
+
+.error {
+	color: var(--rojo);
+}
+
+@media (max-width: 700px) {
+	.detalle-reloj {
+		grid-template-columns: 1fr;
+	}
+
+	.imagen {
+		max-height: 480px;
+	}
+}
+
+@media (max-width: 420px) {
+	.especificaciones {
+		grid-template-columns: 1fr;
+	}
+}

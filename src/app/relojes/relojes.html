@@ -1,0 +1,72 @@
+<section class="pagina">
+    <h1>Listado de relojes</h1>
+
+    <div class="rejilla">
+        @for (r of relojes(); track r.id) {
+            <article class="reloj">
+
+                <img
+                    [src]="'server/imagenes/' + r.id + '.jpg'"
+                    [alt]="(r.marca || 'Reloj') + ' ' + (r.modelo || '')">
+
+                <div class="cuerpo">
+                    <p class="etiqueta marca">{{ r.marca || 'Marca no especificada' }}</p>
+                    @if (r.modelo) {
+                        <h2>{{ r.modelo }}</h2>
+                    }
+
+                    <dl>
+                        <div>
+                            <dt>Categoría</dt>
+                            <dd>{{ r.categoria || 'No especificada' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Movimiento</dt>
+                            <dd>{{ r.tipo_movimiento || 'No especificado' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Caja</dt>
+                            <dd>{{ r.material_caja || 'No especificado' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Diámetro</dt>
+                            <dd>{{ r.diametro_mm ?? 'No especificado' }}{{ r.diametro_mm !== undefined ? ' mm' : '' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Resistencia al agua</dt>
+                            <dd>{{ r.resistencia_agua_atm ?? 'No especificada' }}{{ r.resistencia_agua_atm !== undefined ? ' ATM' : '' }}</dd>
+                        </div>
+                        <div>
+                            <dt>Disponibilidad</dt>
+                            <dd>{{ r.stock !== undefined ? r.stock + ' en stock' : 'Consultar' }}</dd>
+                        </div>
+                    </dl>
+
+                    @if (r.descripcion) {
+                        <p>{{ r.descripcion }}</p>
+                    }
+                </div>
+
+                <div class="pie">
+                    <p class="precio">
+                        @if (r.precio !== undefined) {
+                            {{ r.precio }} €
+                        } @else {
+                            Precio no disponible
+                        }
+                    </p>
+
+                    <div class="compra">
+                        <input class="campo" type="number" value="1" aria-label="Cantidad">
+                        <button class="boton" type="button" (click)="agregarAlCarrito(r.id)">Añadir a la cesta</button>
+                    </div>
+
+                    <button class="boton secundario" type="button" (click)="verDetalles(r.id)">Ver detalles</button>
+                </div>
+
+            </article>
+        } @empty {
+            <p>No hay relojes disponibles.</p>
+        }
+    </div>
+</section>

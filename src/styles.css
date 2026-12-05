@@ -1,0 +1,163 @@
+:root {
+  --fondo: #edf0eb;
+  --superficie: #f7f8f5;
+  --elevada: #ffffff;
+  --borde: #b7c4ba;
+  --borde-campo: #7a8f81;
+  --estudio: #e7e8ec;
+  --tinta: #18241f;
+  --atenuada: #4e5e56;
+  --verde: #1f4a3c;
+  --rojo: #c3362b;
+  --rojo-hover: #a52a21;
+  --berenjena: #5c3a5c;
+  --salvia: #93a89a;
+  --titulos: "Bodoni Moda", serif;
+  --texto: "Jost", sans-serif;
+  --margen: 16px;
+}
+
+@media (min-width: 768px) {
+  :root { --margen: 24px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --margen: 32px; }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Que la cabecera sticky no tape el elemento enfocado */
+html {
+  scroll-padding-top: 68px;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1rem;
+  line-height: 1.625;
+}
+
+h1, h2 {
+  font-family: var(--titulos);
+}
+
+h1 {
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+@media (min-width: 640px) {
+  h1 { font-size: 2.25rem; }
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.375;
+}
+
+:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+.pagina {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: var(--margen);
+}
+
+.etiqueta {
+  font-family: var(--texto);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.precio {
+  font-family: var(--titulos);
+  font-size: 1.75rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--rojo);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--rojo);
+  border-radius: .25rem;
+  background: var(--rojo);
+  color: var(--elevada);
+  font-family: var(--texto);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+}
+
+.boton:hover {
+  border-color: var(--rojo-hover);
+  background: var(--rojo-hover);
+}
+
+.boton.secundario {
+  border-color: var(--verde);
+  background: transparent;
+  color: var(--verde);
+}
+
+.boton.secundario:hover {
+  background: var(--verde);
+  color: var(--fondo);
+}
+
+.campo {
+  height: 48px;
+  padding: 8px 16px;
+  border: 1px solid var(--borde-campo);
+  border-radius: .25rem;
+  background: var(--elevada);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1rem;
+}
+
+.campo:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--verde) 25%, transparent);
+}
+
+.sobre-verde {
+  background: var(--verde);
+  color: var(--fondo);
+}
+
+.sobre-verde a {
+  color: var(--fondo);
+}
+
+.sobre-verde :focus-visible {
+  outline-color: var(--fondo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}

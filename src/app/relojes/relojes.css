@@ -1,0 +1,35 @@
+.rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 640px) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.reloj {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--borde);
+	border-radius: .5rem;
+	background: var(--superficie);
+}
+.reloj:hover { border-color: var(--salvia); background: var(--elevada); }
+
+img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--estudio); }
+
+.cuerpo { flex: 1; padding: 16px; }
+.marca { margin: 0 0 4px; color: var(--berenjena); }
+h2 { margin: 0 0 12px; }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+dt { color: var(--atenuada); }
+dd { margin: 0; }
+
+.pie {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	border-top: 1px solid var(--borde);
+	background: color-mix(in srgb, var(--fondo) 50%, transparent);
+}
+.precio { margin: 0; }
+.compra { display: flex; flex-wrap: wrap; gap: 8px; }
+.compra .campo { width: 5rem; }
+.compra .boton { flex: 1 0 auto; }

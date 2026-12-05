@@ -1,0 +1,62 @@
+<section class="pagina">
+    <a class="volver" routerLink="/relojes">Volver al catálogo</a>
+
+    @if (cargando()) {
+    <p role="status">Cargando reloj...</p>
+    } @else if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    } @else if (reloj(); as r) {
+    <article class="detalle-reloj">
+        <img class="imagen" [src]="'server/imagenes/' + r.id + '.jpg'"
+            [alt]="(r.marca || 'Reloj') + ' ' + (r.modelo || '')">
+
+        <div class="contenido">
+            <p class="etiqueta">{{ r.categoria || 'Reloj' }}</p>
+            <p class="marca">{{ r.marca || 'Marca no especificada' }}</p>
+            <h1>{{ r.modelo || 'Modelo no especificado' }}</h1>
+            <p class="precio">
+                @if (r.precio !== undefined) {
+                {{ r.precio }} €
+                } @else {
+                Precio no disponible
+                }
+            </p>
+            @if (r.descripcion) {
+            <p class="descripcion">{{ r.descripcion }}</p>
+            }
+
+            <dl class="especificaciones">
+                <div>
+                    <dt>Referencia</dt>
+                    <dd>{{ r.sku || 'No especificada' }}</dd>
+                </div>
+                <div>
+                    <dt>Movimiento</dt>
+                    <dd>{{ r.tipo_movimiento || 'No especificado' }}</dd>
+                </div>
+                <div>
+                    <dt>Material de caja</dt>
+                    <dd>{{ r.material_caja || 'No especificado' }}</dd>
+                </div>
+                <div>
+                    <dt>Material de correa</dt>
+                    <dd>{{ r.material_correa || 'No especificado' }}</dd>
+                </div>
+                <div>
+                    <dt>Diámetro</dt>
+                    <dd>{{ r.diametro_mm ?? 'No especificado' }}{{ r.diametro_mm !== undefined ? ' mm' : '' }}</dd>
+                </div>
+                <div>
+                    <dt>Resistencia al agua</dt>
+                    <dd>{{ r.resistencia_agua_atm ?? 'No especificada' }}{{ r.resistencia_agua_atm !== undefined ? '
+                        ATM' : '' }}</dd>
+                </div>
+                <div>
+                    <dt>Disponibilidad</dt>
+                    <dd>{{ r.stock !== undefined ? r.stock + ' en stock' : 'Consultar' }}</dd>
+                </div>
+            </dl>
+        </div>
+    </article>
+    }
+</section>

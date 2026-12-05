@@ -1,0 +1,30 @@
+
+.lista-carrito { display: grid; gap: 16px; }
+.acciones-carrito, .acciones-producto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.acciones-carrito { margin-bottom: 16px; }
+.acciones-producto { margin-top: 12px; }
+.acciones-producto .campo { width: 5rem; }
+.acciones-producto button:disabled, .acciones-producto input:disabled { opacity: .6; cursor: wait; }
+.error { margin: 0 0 16px; color: var(--rojo); }
+.producto-carrito {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 16px;
+	padding: 12px;
+	border: 1px solid var(--borde);
+	border-radius: .5rem;
+	background: var(--superficie);
+}
+.producto-carrito:hover { border-color: var(--salvia); background: var(--elevada); }
+img { display: block; width: 96px; aspect-ratio: 1; object-fit: cover; background: var(--estudio); }
+.datos p, .subtotal { margin: 0; }
+.marca { color: var(--berenjena); }
+h2 { margin: 4px 0; }
+.subtotal { white-space: nowrap; }
+
+@media (max-width: 480px) {
+	.producto-carrito { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+	img { width: 72px; }
+	.subtotal { grid-column: 2; }
+}

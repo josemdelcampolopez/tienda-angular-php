@@ -1,0 +1,54 @@
+<section class="pagina">
+    <h1>Finalizar pedido</h1>
+
+    <form class="formulario" (ngSubmit)="registrarPedido()" ngNativeValidate>
+        <fieldset class="grupo-formulario">
+            <legend>Datos de envío</legend>
+            <label class="campo-formulario">Nombre completo
+                <input class="campo" type="text" autocomplete="name" [(ngModel)]="pedidoUsuario.nombre_completo"
+                    name="nombre" required>
+            </label>
+            <label class="campo-formulario">Dirección
+                <input class="campo" type="text" autocomplete="address-line1" [(ngModel)]="pedidoUsuario.direccion"
+                    name="direccion" required>
+            </label>
+            <div class="fila-campos">
+                <label class="campo-formulario">Localidad
+                    <input class="campo" type="text" autocomplete="address-level2" [(ngModel)]="pedidoUsuario.localidad"
+                        name="localidad" required>
+                </label>
+                <label class="campo-formulario">Código postal
+                    <input class="campo" type="text" inputmode="numeric" autocomplete="postal-code"
+                        [(ngModel)]="pedidoUsuario.codigo_postal" name="codigoPostal" pattern="[0-9]{5}" required>
+                </label>
+            </div>
+        </fieldset>
+
+        <fieldset class="grupo-formulario">
+            <legend>Datos de pago</legend>
+            <label class="campo-formulario">Tipo de tarjeta
+                <select class="campo" [(ngModel)]="pedidoUsuario.tipo_tarjeta" name="tipoTarjeta" required>
+                    <option value="" disabled>Selecciona una tarjeta</option>
+                    <option value="Visa">VISA</option>
+                    <option value="Mastercard">Mastercard</option>
+                </select>
+            </label>
+            <label class="campo-formulario">Número de tarjeta
+                <input class="campo" type="text" inputmode="numeric" [(ngModel)]="pedidoUsuario.numero_tarjeta"
+                    name="numeroTarjeta" pattern="[0-9]{13,19}" required>
+            </label>
+            <div class="fila-campos">
+                <label class="campo-formulario">Fecha de caducidad
+                    <input class="campo" type="text" placeholder="MM/AA" [(ngModel)]="pedidoUsuario.caducidad_tarjeta"
+                        name="caducidadTarjeta" pattern="(0[1-9]|1[0-2])/([0-9]{2}|[0-9]{4})" required>
+                </label>
+                <label class="campo-formulario">CVV
+                    <input class="campo" type="password" inputmode="numeric" [(ngModel)]="pedidoUsuario.cvv"
+                        name="cvv" pattern="[0-9]{3,4}" required>
+                </label>
+            </div>
+        </fieldset>
+
+        <button class="boton" type="submit">Realizar pedido</button>
+    </form>
+</section>
